@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# API
+RewriteRule ^api/(.*)$ api/$1 [L]
+
+# Assets  
+RewriteRule ^assets/(.*)$ assets/$1 [L]
+
+# Uploads
+RewriteRule ^uploads/(.*)$ uploads/$1 [L]
+
+# Router
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,L]
+</IfModule>
